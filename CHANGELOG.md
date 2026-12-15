@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.1.6
+
+### Documentation
+
+* Documented how the plugin works with the `SECURE_CSP` and `SECURE_CSP_REPORT_ONLY` settings added in NetBox 4.8. Both are empty by default, so the plugin needs no change. Where a policy is set, the reorder page needs inline scripts and inline styles. Do not use `CSP.NONCE` for `script-src` or `style-src`. See the [installation guide](https://github.com/netbox-community/netbox-reorder-rack/blob/main/docs/installation.md).
+
 ## 1.1.5
 
 **Verified against NetBox 4.7.** The plugin's own test suite was run against both NetBox 4.7

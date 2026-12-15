@@ -58,6 +58,9 @@ This plugin requires no database migrations and has no configuration parameters.
 > [!IMPORTANT]
 > `collectstatic` is required on every upgrade, not just the first install. The plugin's JavaScript bundle changes between releases, and a stale copy in the static root will keep being served.
 
+> [!NOTE]
+> NetBox 4.8 adds `SECURE_CSP`. It is empty by default, and then the plugin needs no change. If you set a policy, allow `'unsafe-inline'` for `script-src` and `style-src`, and do not use `CSP.NONCE` for them. See the [installation guide](docs/installation.md#content-security-policy-netbox-48).
+
 ## Documentation
 
 * [Introduction](docs/index.md) — what the plugin does and how it writes changes back

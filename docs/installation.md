@@ -64,6 +64,36 @@ systemctl restart netbox
 
 A **Reorder** button should now appear on rack detail views, for users with `dcim.change_device`.
 
+## Content Security Policy (NetBox 4.8)
+
+NetBox 4.8 adds the `SECURE_CSP` and `SECURE_CSP_REPORT_ONLY` settings. Both are empty by default. NetBox then sends no policy, and the plugin needs no change.
+
+If you set a policy, the reorder page needs these items:
+
+* An inline `<script>` block. It passes the rack ID and the CSRF token to the plugin script.
+* Inline `style` attributes. They set the device colors and images.
+* Device images from your media location, if you use them.
+
+A policy that blocks these items stops the page from working. Allow them as shown here:
+
+```python
+from django.utils.csp import CSP
+
+SECURE_CSP = {
+    'default-src': [CSP.SELF],
+    'script-src': [CSP.SELF, CSP.UNSAFE_INLINE],
+    'style-src': [CSP.SELF, CSP.UNSAFE_INLINE],
+    'img-src': [CSP.SELF, 'data:'],
+}
+```
+
+If you store media on another host, such as S3, add that host to `img-src`.
+
+!!! warning
+    Do not add `CSP.NONCE` to `script-src` or `style-src`. When a nonce is present, browsers ignore `'unsafe-inline'`. The inline code of the plugin has no nonce, so the browser blocks it.
+
+To test a policy first, set it in `SECURE_CSP_REPORT_ONLY`. The browser then reports problems and blocks nothing.
+
 ## Upgrading
 
 ```shell
