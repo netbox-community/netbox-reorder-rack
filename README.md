@@ -73,8 +73,8 @@ Python: none.
 
 JavaScript, bundled with the plugin and pinned to the versions NetBox ships:
 
-* [Gridstack](https://gridstackjs.com/) 14.1.1
-* [Bootstrap](https://getbootstrap.com/) 5.3.9
+* [Gridstack](https://gridstackjs.com/) 12.6.0
+* [Bootstrap](https://getbootstrap.com/) 5.3.8
 
 See [Development](docs/development.md) for why these versions must track NetBox's.
 
